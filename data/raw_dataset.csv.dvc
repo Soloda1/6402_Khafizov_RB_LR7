@@ -3,11 +3,11 @@ outs:
   size: 11979363
   hash: md5
   path: raw_dataset.csv
-md5: 617ea80cd6e76c9f4ad87d8d06a85684
+md5: 6327a7130c6a052cda4ea7985845bb89
 frozen: true
 deps:
-- checksum: '"040082dbfa607af934768850575b27358b844d99af8c6457ddcfbada6e84716d"'
-  size: 11979363
-  hash: md5
-  path: 
-    https://raw.githubusercontent.com/LuisM78/Appliances-energy-prediction-data/34b0faa73424f6dbc62036e7b6df1aa49bce770b/energydata_complete.csv
+- path: energydata_complete.csv
+  repo:
+    url: https://github.com/LuisM78/Appliances-energy-prediction-data
+    rev: 34b0faa73424f6dbc62036e7b6df1aa49bce770b
+    rev_lock: 34b0faa73424f6dbc62036e7b6df1aa49bce770b
