@@ -13,7 +13,7 @@
 
 Столбец `Appliances` хранит расход электроэнергии бытовых приборов в Вт·ч за интервал. Для суточного расхода эти значения суммируются и делятся на 1000, чтобы получить кВт·ч.
 
-Автор данных - Luis Candanedo, 2017. Лицензия CC BY 4.0, [DOI 10.24432/C5VC8G](https://doi.org/10.24432/C5VC8G). Копия CSV закреплена на [конкретной версии репозитория автора](https://github.com/LuisM78/Appliances-energy-prediction-data/blob/34b0faa73424f6dbc62036e7b6df1aa49bce770b/energydata_complete.csv).
+Автор данных - Luis Candanedo, 2017. Лицензия CC BY 4.0, [DOI 10.24432/C5VC8G](https://doi.org/10.24432/C5VC8G). Для работы используется локальный файл `data/raw_dataset.csv`. Notebook читает его с диска; автоматическая загрузка из интернета не настроена.
 
 ## Подготовка
 
@@ -40,19 +40,26 @@ Pandas и SQLite отдельно рассчитывают почасовые с
 
 ## Запуск
 
-Нужны Git, Python 3.11 и интернет для установки зависимостей и загрузки данных. Команды для Windows PowerShell:
+Нужны Git, Python 3.11 и интернет для клонирования репозитория и установки зависимостей. Команды для Windows PowerShell:
 
 ```powershell
 git clone https://github.com/Soloda1/6402_Khafizov_RB_LR7.git
 cd 6402_Khafizov_RB_LR7
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m dvc pull
 .\.venv\Scripts\python.exe -m ipykernel install --user --name lab7-python --display-name "Python (ЛР7 Energy)"
 ```
+
+После клонирования скопировать CSV в папку `data` под именем `raw_dataset.csv`. Файл передаётся отдельно и не входит в Git-репозиторий. Если он уже находится в этой папке, повторное копирование не нужно.
 
 Открыть `notebooks/analysis.ipynb` в VS Code, выбрать ядро `Python (ЛР7 Energy)` и выполнить Restart Kernel and Run All Cells. Версии библиотек указаны в `requirements.txt`.
 
 ## Версии данных
 
-CSV хранится вне Git, чтобы его версии не увеличивали историю репозитория. В Git записан файл `data/raw_dataset.csv.dvc` с контрольной суммой, размером и ссылкой на источник. Команда `dvc pull` восстанавливает CSV из закреплённой версии публичного репозитория автора, поэтому отдельное облачное хранилище для проекта не требуется.
+CSV исключён из Git, чтобы его версии не увеличивали историю репозитория. Файл `data/raw_dataset.csv.dvc` содержит путь, размер и MD5 локального CSV. По этой контрольной сумме DVC отслеживает изменения содержимого. При добавлении данных через `dvc add` их копия сохраняется в локальном кэше `.dvc/cache`.
+
+Внешний источник данных и удалённое хранилище DVC не настроены. После клонирования на другой компьютер CSV нужно скопировать отдельно. Если рабочий CSV удалён, но его версия сохранилась в локальном кэше, восстановить файл можно командой:
+
+```powershell
+.\.venv\Scripts\python.exe -m dvc checkout data/raw_dataset.csv.dvc
+```
